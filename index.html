@@ -174,6 +174,7 @@
             <option value="freq">Xc/Xl · Frecuencia, Reactancia y LC</option>
             <option value="555">NE555 · Temporizador Astable/Mono</option>
             <option value="tips">Tips · Guía Práctica de Banco</option>
+            <option value="more">Plus · EIA-96, Serie/Par, Buck/Boost, PCB, ADC, Carga</option>
           </select>
         </div>
 
@@ -227,6 +228,10 @@
             <button type="button" data-tab="tips" id="tab-btn-tips" class="tab-btn min-h-[44px] flex items-center justify-center gap-1.5 px-2.5 py-2 rounded-xl text-xs font-semibold transition cursor-pointer">
               <span class="font-mono-num text-[11px] px-1.5 py-0.5 rounded bg-amber-500/15 text-amber-700 dark:text-amber-300">PRO</span>
               <span>Tips y Guía</span>
+            </button>
+            <button type="button" data-tab="more" id="tab-btn-more" class="tab-btn min-h-[44px] flex items-center justify-center gap-1.5 px-2.5 py-2 rounded-xl text-xs font-semibold transition cursor-pointer">
+              <span class="font-mono-num text-[11px] px-1.5 py-0.5 rounded bg-emerald-500/15 text-emerald-700 dark:text-emerald-300">LAB+</span>
+              <span>Más Calc.</span>
             </button>
           </div>
         </nav>
@@ -1548,6 +1553,214 @@
         <div id="tips-cards-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
       </section>
 
+      <!-- ===================================================================== -->
+      <!-- HERRAMIENTA 13: SUITE AMPLIADA (EIA-96, SERIE/PAR, BUCK/BOOST, PCB, ADC, CARGA, HISTORIAL) -->
+      <!-- ===================================================================== -->
+      <section id="panel-more" class="tool-panel hidden space-y-6" aria-labelledby="heading-more">
+        <div>
+          <div class="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-emerald-600 dark:text-emerald-400 mb-1">
+            <span>Módulo 13 · Suite Extendida de Ingeniería</span>
+          </div>
+          <h2 id="heading-more" class="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900 dark:text-white">
+            EIA-96, Serie/Paralelo, Buck/Boost, Pistas PCB, ADC y Carga
+          </h2>
+          <p class="mt-1 text-sm text-slate-600 dark:text-slate-400 max-w-3xl">
+            Herramientas adicionales para diseño en banco y PCB: códigos SMD <strong class="font-mono-num">EIA-96</strong>, resistencias en serie/paralelo con sugerencias E24, fuentes conmutadas <strong class="font-mono-num">Buck/Boost</strong>, ancho de pista <strong class="font-mono-num">IPC-2221</strong>, resolución <strong class="font-mono-num">ADC</strong> y escalado de sensores, tiempo de carga de batería y notas guardadas en <strong class="font-mono-num">localStorage</strong>.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+
+          <!-- 13A. Decodificador EIA-96 (1%) y encapsulados SMD -->
+          <div class="rounded-3xl bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 p-5 sm:p-6 shadow-sm space-y-4">
+            <div class="flex items-center justify-between gap-2">
+              <h3 class="text-base font-bold text-slate-900 dark:text-white">SMD EIA-96 (Precisión 1%)</h3>
+              <span class="font-mono-num text-xs px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 font-semibold">Ej. 01C</span>
+            </div>
+            <p class="text-xs text-slate-500 dark:text-slate-400">
+              2 dígitos (posición en tabla E96 de 01 a 96) + letra multiplicadora (<span class="font-mono-num">A=×1, B=×10, C=×100, D=×1k, E=×10k, F=×100k, X=×0.1, Y=×0.01</span>).
+            </p>
+            <div class="flex flex-wrap gap-1.5">
+              <button type="button" data-eia96-ex="01C" class="eia96-ex-btn px-2.5 py-1 rounded-lg text-xs font-mono-num font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 cursor-pointer">01C (10 kΩ)</button>
+              <button type="button" data-eia96-ex="29B" class="eia96-ex-btn px-2.5 py-1 rounded-lg text-xs font-mono-num font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 cursor-pointer">29B (1.96 kΩ)</button>
+              <button type="button" data-eia96-ex="01X" class="eia96-ex-btn px-2.5 py-1 rounded-lg text-xs font-mono-num font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 cursor-pointer">01X (10 Ω)</button>
+            </div>
+            <div>
+              <label for="eia96-code-input" class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1">Código EIA-96</label>
+              <input type="text" id="eia96-code-input" maxlength="3" class="w-full min-h-[44px] px-4 py-2 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-700 font-mono-num text-base font-bold uppercase text-slate-900 dark:text-white" />
+            </div>
+            <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-950/70 border border-slate-200/80 dark:border-slate-800 space-y-1">
+              <div id="eia96-result-main" class="font-mono-num text-2xl font-bold text-emerald-600 dark:text-emerald-400">10 kΩ</div>
+              <div id="eia96-result-detail" class="font-mono-num text-xs text-slate-600 dark:text-slate-400">Código 01 = 100 × 100 (C) = 10,000 Ω (±1%)</div>
+            </div>
+          </div>
+
+          <!-- 13B. Resistencias en Serie / Paralelo + Sugerencia E24 -->
+          <div class="rounded-3xl bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 p-5 sm:p-6 shadow-sm space-y-4">
+            <div class="flex items-center justify-between gap-2">
+              <h3 class="text-base font-bold text-slate-900 dark:text-white">Resistencias Serie / Paralelo &amp; E24</h3>
+              <span class="font-mono-num text-xs px-2 py-0.5 rounded bg-amber-500/15 text-amber-700 dark:text-amber-300 font-semibold">R1, R2</span>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+              <div>
+                <label for="sp-r1" class="block text-[11px] font-semibold text-slate-600 dark:text-slate-300 mb-1">R1 (Ω)</label>
+                <input type="number" id="sp-r1" step="any" min="0.001" class="w-full min-h-[42px] px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-700 font-mono-num text-sm font-bold text-slate-900 dark:text-white" />
+              </div>
+              <div>
+                <label for="sp-r2" class="block text-[11px] font-semibold text-slate-600 dark:text-slate-300 mb-1">R2 (Ω)</label>
+                <input type="number" id="sp-r2" step="any" min="0.001" class="w-full min-h-[42px] px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-700 font-mono-num text-sm font-bold text-slate-900 dark:text-white" />
+              </div>
+              <div>
+                <label for="sp-target" class="block text-[11px] font-semibold text-slate-600 dark:text-slate-300 mb-1">Objetivo E24 (Ω)</label>
+                <input type="number" id="sp-target" step="any" min="0.1" class="w-full min-h-[42px] px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-700 font-mono-num text-sm font-bold text-slate-900 dark:text-white" />
+              </div>
+            </div>
+            <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-950/70 border border-slate-200/80 dark:border-slate-800 space-y-1.5 text-xs font-mono-num">
+              <div class="flex justify-between"><span class="text-slate-500">En Serie (R1 + R2):</span><strong id="sp-series-out" class="text-slate-900 dark:text-white">20 kΩ</strong></div>
+              <div class="flex justify-between"><span class="text-slate-500">En Paralelo (R1∥R2):</span><strong id="sp-parallel-out" class="text-amber-600 dark:text-amber-400">5 kΩ</strong></div>
+              <div id="sp-best-e24-out" class="pt-1 border-t border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-300"></div>
+            </div>
+          </div>
+
+          <!-- 13C. Convertidor Buck / Boost -->
+          <div class="rounded-3xl bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 p-5 sm:p-6 shadow-sm space-y-4">
+            <div class="flex items-center justify-between gap-2">
+              <h3 class="text-base font-bold text-slate-900 dark:text-white">Convertidor Buck / Boost</h3>
+              <select id="sw-topo" class="px-2.5 py-1 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs font-bold text-slate-800 dark:text-white cursor-pointer">
+                <option value="buck">Buck (Reductor)</option>
+                <option value="boost">Boost (Elevador)</option>
+              </select>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+              <div>
+                <label for="sw-vin" class="block text-[11px] font-semibold text-slate-600 dark:text-slate-300 mb-1">Vin (V)</label>
+                <input type="number" id="sw-vin" step="any" min="0.1" class="w-full min-h-[42px] px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-700 font-mono-num text-sm font-bold text-slate-900 dark:text-white" />
+              </div>
+              <div>
+                <label for="sw-vout" class="block text-[11px] font-semibold text-slate-600 dark:text-slate-300 mb-1">Vout (V)</label>
+                <input type="number" id="sw-vout" step="any" min="0.1" class="w-full min-h-[42px] px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-700 font-mono-num text-sm font-bold text-slate-900 dark:text-white" />
+              </div>
+              <div>
+                <label for="sw-iout" class="block text-[11px] font-semibold text-slate-600 dark:text-slate-300 mb-1">Iout (A)</label>
+                <input type="number" id="sw-iout" step="any" min="0.001" class="w-full min-h-[42px] px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-700 font-mono-num text-sm font-bold text-slate-900 dark:text-white" />
+              </div>
+            </div>
+            <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-950/70 border border-slate-200/80 dark:border-slate-800 space-y-1">
+              <div id="sw-duty-main" class="font-mono-num text-2xl font-bold text-sky-600 dark:text-sky-400">Duty: 41.67%</div>
+              <div id="sw-detail-out" class="font-mono-num text-xs text-slate-600 dark:text-slate-400"></div>
+            </div>
+          </div>
+
+          <!-- 13D. Ancho de Pista PCB (IPC-2221) -->
+          <div class="rounded-3xl bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 p-5 sm:p-6 shadow-sm space-y-4">
+            <div class="flex items-center justify-between gap-2">
+              <h3 class="text-base font-bold text-slate-900 dark:text-white">Ancho de Pista PCB (IPC-2221)</h3>
+              <span class="font-mono-num text-xs px-2 py-0.5 rounded bg-indigo-500/15 text-indigo-700 dark:text-indigo-300 font-semibold">mil / mm</span>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+              <div>
+                <label for="pcb-curr" class="block text-[11px] font-semibold text-slate-600 dark:text-slate-300 mb-1">Corriente (A)</label>
+                <input type="number" id="pcb-curr" step="any" min="0.01" class="w-full min-h-[42px] px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-700 font-mono-num text-sm font-bold text-slate-900 dark:text-white" />
+              </div>
+              <div>
+                <label for="pcb-dt" class="block text-[11px] font-semibold text-slate-600 dark:text-slate-300 mb-1">&Delta;T (°C)</label>
+                <input type="number" id="pcb-dt" step="any" min="1" class="w-full min-h-[42px] px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-700 font-mono-num text-sm font-bold text-slate-900 dark:text-white" />
+              </div>
+              <div>
+                <label for="pcb-oz" class="block text-[11px] font-semibold text-slate-600 dark:text-slate-300 mb-1">Cobre (oz/ft&sup2;)</label>
+                <select id="pcb-oz" class="w-full min-h-[42px] px-2.5 py-2 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-700 font-mono-num text-sm font-bold text-slate-900 dark:text-white cursor-pointer">
+                  <option value="1" selected>1 oz (35 µm)</option>
+                  <option value="2">2 oz (70 µm)</option>
+                </select>
+              </div>
+            </div>
+            <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-950/70 border border-slate-200/80 dark:border-slate-800 space-y-1">
+              <div id="pcb-width-main" class="font-mono-num text-2xl font-bold text-indigo-600 dark:text-indigo-400">0.50 mm (19.7 mil)</div>
+              <div id="pcb-detail-out" class="font-mono-num text-xs text-slate-600 dark:text-slate-400">Capa externa · IPC-2221 aproximado</div>
+            </div>
+          </div>
+
+          <!-- 13E. ADC, Resolución de Bits y Escalado de Sensor -->
+          <div class="rounded-3xl bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 p-5 sm:p-6 shadow-sm space-y-4">
+            <div class="flex items-center justify-between gap-2">
+              <h3 class="text-base font-bold text-slate-900 dark:text-white">ADC y Escalado de Sensor</h3>
+              <span class="font-mono-num text-xs px-2 py-0.5 rounded bg-violet-500/15 text-violet-700 dark:text-violet-300 font-semibold">LSB / Escala</span>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+              <div>
+                <label for="adc-bits" class="block text-[11px] font-semibold text-slate-600 dark:text-slate-300 mb-1">Resolución</label>
+                <select id="adc-bits" class="w-full min-h-[42px] px-2.5 py-2 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-700 font-mono-num text-sm font-bold text-slate-900 dark:text-white cursor-pointer">
+                  <option value="8">8 bits (0..255)</option>
+                  <option value="10">10 bits (0..1023)</option>
+                  <option value="12" selected>12 bits (0..4095)</option>
+                  <option value="16">16 bits (0..65535)</option>
+                </select>
+              </div>
+              <div>
+                <label for="adc-vref" class="block text-[11px] font-semibold text-slate-600 dark:text-slate-300 mb-1">Vref (V)</label>
+                <input type="number" id="adc-vref" step="any" min="0.1" class="w-full min-h-[42px] px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-700 font-mono-num text-sm font-bold text-slate-900 dark:text-white" />
+              </div>
+              <div>
+                <label for="adc-raw" class="block text-[11px] font-semibold text-slate-600 dark:text-slate-300 mb-1">Lectura cruda</label>
+                <input type="number" id="adc-raw" step="1" min="0" class="w-full min-h-[42px] px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-700 font-mono-num text-sm font-bold text-slate-900 dark:text-white" />
+              </div>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              <div>
+                <label for="adc-scale-min" class="block text-[11px] font-semibold text-slate-600 dark:text-slate-300 mb-1">Mín. físico (ej. 0 °C)</label>
+                <input type="number" id="adc-scale-min" step="any" class="w-full min-h-[40px] px-3 py-1.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-700 font-mono-num text-xs font-bold text-slate-900 dark:text-white" />
+              </div>
+              <div>
+                <label for="adc-scale-max" class="block text-[11px] font-semibold text-slate-600 dark:text-slate-300 mb-1">Máx. físico (ej. 100 °C)</label>
+                <input type="number" id="adc-scale-max" step="any" class="w-full min-h-[40px] px-3 py-1.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-700 font-mono-num text-xs font-bold text-slate-900 dark:text-white" />
+              </div>
+            </div>
+            <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-950/70 border border-slate-200/80 dark:border-slate-800 space-y-1">
+              <div id="adc-volt-main" class="font-mono-num text-2xl font-bold text-violet-600 dark:text-violet-400">1.650 V</div>
+              <div id="adc-detail-out" class="font-mono-num text-xs text-slate-600 dark:text-slate-400"></div>
+            </div>
+          </div>
+
+          <!-- 13F. Tiempo de Carga de Batería + Notas / Historial Local -->
+          <div class="rounded-3xl bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 p-5 sm:p-6 shadow-sm space-y-5">
+            <div class="space-y-3">
+              <div class="flex items-center justify-between gap-2">
+                <h3 class="text-base font-bold text-slate-900 dark:text-white">Tiempo Estimado de Carga</h3>
+                <span class="font-mono-num text-xs px-2 py-0.5 rounded bg-teal-500/15 text-teal-700 dark:text-teal-300 font-semibold">mAh / mA</span>
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+                <div>
+                  <label for="chg-mah" class="block text-[11px] font-semibold text-slate-600 dark:text-slate-300 mb-1">Capacidad (mAh)</label>
+                  <input type="number" id="chg-mah" step="any" min="1" class="w-full min-h-[40px] px-3 py-1.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-700 font-mono-num text-xs font-bold text-slate-900 dark:text-white" />
+                </div>
+                <div>
+                  <label for="chg-ma" class="block text-[11px] font-semibold text-slate-600 dark:text-slate-300 mb-1">Cargador (mA)</label>
+                  <input type="number" id="chg-ma" step="any" min="1" class="w-full min-h-[40px] px-3 py-1.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-700 font-mono-num text-xs font-bold text-slate-900 dark:text-white" />
+                </div>
+                <div>
+                  <label for="chg-eff" class="block text-[11px] font-semibold text-slate-600 dark:text-slate-300 mb-1">Eficiencia (%)</label>
+                  <input type="number" id="chg-eff" step="1" min="20" max="100" class="w-full min-h-[40px] px-3 py-1.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-700 font-mono-num text-xs font-bold text-slate-900 dark:text-white" />
+                </div>
+              </div>
+              <div id="chg-time-out" class="p-3 rounded-2xl bg-slate-50 dark:bg-slate-950/70 border border-slate-200/80 dark:border-slate-800 font-mono-num text-sm font-bold text-teal-600 dark:text-teal-400">
+                Tiempo estimado: 2 h 21 min
+              </div>
+            </div>
+
+            <div class="pt-3 border-t border-slate-200 dark:border-slate-800 space-y-2.5">
+              <div class="flex items-center justify-between gap-2">
+                <label for="lab-notes-input" class="text-xs font-bold text-slate-800 dark:text-slate-200">Notas rápidas del banco (localStorage)</label>
+                <button type="button" id="lab-notes-copy-btn" class="px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 cursor-pointer">
+                  Copiar notas
+                </button>
+              </div>
+              <textarea id="lab-notes-input" rows="3" placeholder="Anota códigos SMD, lecturas de fuente, calibraciones o pruebas..." class="w-full px-3.5 py-2.5 rounded-2xl bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-700 text-xs font-mono-num text-slate-900 dark:text-white outline-none focus:border-emerald-500"></textarea>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
       </main>
     </div>
 
@@ -2432,10 +2645,30 @@
         t555CVal: 10,
         t555CUnit: 1e-6,
         tipCategory: 'all',
-        tipQuery: ''
+        tipQuery: '',
+        eia96Code: '01C',
+        spR1: 10000,
+        spR2: 10000,
+        spTarget: 3300,
+        swTopo: 'buck',
+        swVin: 12,
+        swVout: 5,
+        swIout: 1,
+        pcbCurr: 1.5,
+        pcbDt: 20,
+        pcbOz: 1,
+        adcBits: 12,
+        adcVref: 3.3,
+        adcRaw: 2048,
+        adcScaleMin: 0,
+        adcScaleMax: 100,
+        chgMah: 5000,
+        chgMa: 2500,
+        chgEff: 85,
+        labNotes: ''
       };
 
-      const VALID_TABS = ['smd', 'battery', 'bench', 'bands', 'cap', 'rc', 'cable', 'reg', 'conv', 'freq', '555', 'tips'];
+      const VALID_TABS = ['smd', 'battery', 'bench', 'bands', 'cap', 'rc', 'cable', 'reg', 'conv', 'freq', '555', 'tips', 'more'];
 
       // -----------------------------------------------------------------------
       // MÓDULOS 9, 10, 11 Y 12: CONVERSIONES SI/DBM/AWG, FRECUENCIA/LC, 555, TIPS
@@ -3589,6 +3822,170 @@
         `).join('');
       }
 
+      // Tabla estándar EIA-96 (códigos 01 a 96) y multiplicadores por letra
+      const EIA96_TABLE = [
+        100,102,105,107,110,113,115,118,121,124,127,130,133,137,140,143,147,150,154,158,162,165,169,174,
+        178,182,187,191,196,200,205,210,215,221,226,232,237,243,249,255,261,267,274,280,287,294,301,309,
+        316,324,332,340,348,357,365,374,383,392,402,412,422,432,442,453,464,475,487,499,511,523,536,549,
+        562,576,590,604,619,634,649,665,681,698,715,732,750,768,787,806,825,845,866,887,909,931,953,976
+      ];
+      const EIA96_MULT = {
+        A: 1, B: 10, C: 100, D: 1000, E: 10000, F: 100000,
+        S: 0.1, R: 0.1, X: 0.1, Y: 0.01, Z: 0.001
+      };
+
+      function decodeEia96Code(raw) {
+        const clean = String(raw || '').trim().toUpperCase();
+        const match = clean.match(/^(\d{2})([A-Z])$/);
+        if (!match) return { ok: false, detail: 'Usa 2 dígitos (01-96) + letra (A-F, X, Y).' };
+        const idx = parseInt(match[1], 10) - 1;
+        const mult = EIA96_MULT[match[2]];
+        if (idx < 0 || idx >= EIA96_TABLE.length || !Number.isFinite(mult)) {
+          return { ok: false, detail: 'Código EIA-96 fuera de rango.' };
+        }
+        const ohms = cleanFloat(EIA96_TABLE[idx] * mult, 6);
+        return {
+          ok: true,
+          ohms,
+          detail: `Índice ${match[1]} = ${EIA96_TABLE[idx]} × ${mult} (${match[2]}) = ${formatNum(ohms, 4)} Ω (±1%)`
+        };
+      }
+
+      function renderMoreSuite() {
+        // 13A. EIA-96
+        const eiaInput = document.getElementById('eia96-code-input');
+        const eiaVal = (eiaInput?.value || state.eia96Code || '01C').toUpperCase();
+        state.eia96Code = eiaVal;
+        const eiaDec = decodeEia96Code(eiaVal);
+        const eiaMain = document.getElementById('eia96-result-main');
+        const eiaDet = document.getElementById('eia96-result-detail');
+        if (eiaMain) eiaMain.textContent = eiaDec.ok ? formatResistanceSI(eiaDec.ohms) : '—';
+        if (eiaDet) eiaDet.textContent = eiaDec.detail;
+
+        // 13B. Serie / Paralelo y sugerencia E24
+        const r1 = Number(document.getElementById('sp-r1')?.value);
+        const r2 = Number(document.getElementById('sp-r2')?.value);
+        const targetR = Number(document.getElementById('sp-target')?.value);
+        const serOut = document.getElementById('sp-series-out');
+        const parOut = document.getElementById('sp-parallel-out');
+        const bestE24Out = document.getElementById('sp-best-e24-out');
+
+        if (Number.isFinite(r1) && r1 > 0 && Number.isFinite(r2) && r2 > 0) {
+          if (serOut) serOut.textContent = formatResistanceSI(cleanFloat(r1 + r2, 6));
+          if (parOut) parOut.textContent = formatResistanceSI(cleanFloat((r1 * r2) / (r1 + r2), 6));
+        }
+
+        if (bestE24Out && Number.isFinite(targetR) && targetR > 0) {
+          const candidates = [];
+          const dec = Math.floor(Math.log10(targetR));
+          for (let d = dec - 1; d <= dec + 1; d++) {
+            const scale = Math.pow(10, d);
+            for (const m of EIA_E24_MANTISSAS) {
+              candidates.push(cleanFloat(m * scale, 6));
+            }
+          }
+          let bestPair = null;
+          for (let i = 0; i < candidates.length; i++) {
+            for (let j = i; j < candidates.length; j++) {
+              const a = candidates[i];
+              const b = candidates[j];
+              const sVal = a + b;
+              const pVal = (a * b) / (a + b);
+              const errS = Math.abs(sVal - targetR) / targetR;
+              const errP = Math.abs(pVal - targetR) / targetR;
+              if (!bestPair || errS < bestPair.err) {
+                bestPair = { err: errS, text: `Serie ${formatResistanceSI(a)} + ${formatResistanceSI(b)} = ${formatResistanceSI(sVal)} (${formatNum(errS * 100, 2)}%)` };
+              }
+              if (!bestPair || errP < bestPair.err) {
+                bestPair = { err: errP, text: `Paralelo ${formatResistanceSI(a)} ∥ ${formatResistanceSI(b)} = ${formatResistanceSI(pVal)} (${formatNum(errP * 100, 2)}%)` };
+              }
+            }
+          }
+          bestE24Out.textContent = bestPair ? `Mejor E24 para ${formatResistanceSI(targetR)}: ${bestPair.text}` : '';
+        }
+
+        // 13C. Buck / Boost
+        const topo = document.getElementById('sw-topo')?.value || 'buck';
+        const swVin = Number(document.getElementById('sw-vin')?.value);
+        const swVout = Number(document.getElementById('sw-vout')?.value);
+        const swIout = Number(document.getElementById('sw-iout')?.value);
+        const swDutyEl = document.getElementById('sw-duty-main');
+        const swDetEl = document.getElementById('sw-detail-out');
+
+        if (swDutyEl && swDetEl && Number.isFinite(swVin) && swVin > 0 && Number.isFinite(swVout) && swVout > 0 && Number.isFinite(swIout) && swIout > 0) {
+          if (topo === 'buck') {
+            const duty = cleanFloat((swVout / swVin) * 100, 2);
+            const iAvgL = cleanFloat(swIout, 4);
+            swDutyEl.textContent = `Duty Buck: ${formatNum(duty, 2)}%`;
+            swDetEl.textContent = `Corriente media inductor ≈ ${formatNum(iAvgL, 3)} A · Potencia salida: ${formatNum(swVout * swIout, 3)} W`;
+          } else {
+            const duty = cleanFloat((1 - swVin / swVout) * 100, 2);
+            const iAvgL = cleanFloat((swVout * swIout) / swVin, 4);
+            swDutyEl.textContent = `Duty Boost: ${formatNum(duty, 2)}%`;
+            swDetEl.textContent = `Corriente media entrada/inductor ≈ ${formatNum(iAvgL, 3)} A · Potencia salida: ${formatNum(swVout * swIout, 3)} W`;
+          }
+        }
+
+        // 13D. Ancho de pista PCB (IPC-2221 aproximación capa externa: k = 0.048, b = 0.44, c = 0.725)
+        const pcbCurr = Number(document.getElementById('pcb-curr')?.value);
+        const pcbDt = Number(document.getElementById('pcb-dt')?.value);
+        const pcbOz = Number(document.getElementById('pcb-oz')?.value) || 1;
+        const pcbMain = document.getElementById('pcb-width-main');
+        const pcbDet = document.getElementById('pcb-detail-out');
+
+        if (pcbMain && pcbDet && Number.isFinite(pcbCurr) && pcbCurr > 0 && Number.isFinite(pcbDt) && pcbDt > 0) {
+          const areaMil2 = Math.pow(pcbCurr / (0.048 * Math.pow(pcbDt, 0.44)), 1 / 0.725);
+          const thicknessMil = pcbOz * 1.378;
+          const widthMil = cleanFloat(areaMil2 / thicknessMil, 2);
+          const widthMm = cleanFloat(widthMil * 0.0254, 3);
+          pcbMain.textContent = `${formatNum(widthMm, 2)} mm (${formatNum(widthMil, 1)} mil)`;
+          pcbDet.textContent = `Área aprox.: ${formatNum(areaMil2, 1)} mil² · Cobre ${pcbOz} oz (${formatNum(thicknessMil, 2)} mil)`;
+        }
+
+        // 13E. ADC y escalado de sensor
+        const bits = parseInt(document.getElementById('adc-bits')?.value || '12', 10);
+        const vref = Number(document.getElementById('adc-vref')?.value);
+        const rawAdc = Number(document.getElementById('adc-raw')?.value);
+        const sMin = Number(document.getElementById('adc-scale-min')?.value);
+        const sMax = Number(document.getElementById('adc-scale-max')?.value);
+        const adcVoltEl = document.getElementById('adc-volt-main');
+        const adcDetEl = document.getElementById('adc-detail-out');
+
+        if (adcVoltEl && adcDetEl && Number.isFinite(vref) && vref > 0 && Number.isFinite(rawAdc) && rawAdc >= 0) {
+          const maxSteps = Math.pow(2, bits) - 1;
+          const clampedRaw = Math.min(maxSteps, rawAdc);
+          const ratio = maxSteps > 0 ? clampedRaw / maxSteps : 0;
+          const volts = cleanFloat(ratio * vref, 5);
+          const lsbMv = cleanFloat((vref / Math.pow(2, bits)) * 1000, 3);
+          const scaledVal = Number.isFinite(sMin) && Number.isFinite(sMax)
+            ? cleanFloat(sMin + ratio * (sMax - sMin), 3)
+            : NaN;
+          adcVoltEl.textContent = `${formatNum(volts, 4)} V`;
+          adcDetEl.textContent = `LSB: ${formatNum(lsbMv, 3)} mV · Escala: ${Number.isFinite(scaledVal) ? formatNum(scaledVal, 2) : '—'} (${formatNum(ratio * 100, 1)}%)`;
+        }
+
+        // 13F. Tiempo de carga de batería y notas
+        const chgMah = Number(document.getElementById('chg-mah')?.value);
+        const chgMa = Number(document.getElementById('chg-ma')?.value);
+        const chgEff = Number(document.getElementById('chg-eff')?.value);
+        const chgOut = document.getElementById('chg-time-out');
+        if (chgOut && Number.isFinite(chgMah) && chgMah > 0 && Number.isFinite(chgMa) && chgMa > 0) {
+          const eff = Math.max(10, Math.min(100, Number.isFinite(chgEff) ? chgEff : 85)) / 100;
+          const hours = cleanFloat((chgMah / chgMa) / eff, 4);
+          chgOut.textContent = `Tiempo estimado: ${formatHoursToHm(hours)} (${formatNum(hours, 2)} h)`;
+        }
+
+        const notesEl = document.getElementById('lab-notes-input');
+        if (notesEl) {
+          state.labNotes = notesEl.value;
+          try {
+            localStorage.setItem('electrobench_lab_notes', state.labNotes);
+          } catch (_) {}
+        }
+
+        syncUrlHash();
+      }
+
       // -----------------------------------------------------------------------
       // 7. REGISTRO DE EVENTOS E INICIALIZACIÓN
       // -----------------------------------------------------------------------
@@ -3826,6 +4223,32 @@
           });
         });
 
+        // Suite ampliada (#/more)
+        document.getElementById('eia96-code-input').addEventListener('input', (e) => {
+          state.eia96Code = e.target.value.toUpperCase();
+          renderMoreSuite();
+        });
+        document.querySelectorAll('.eia96-ex-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const c = btn.getAttribute('data-eia96-ex');
+            state.eia96Code = c;
+            document.getElementById('eia96-code-input').value = c;
+            renderMoreSuite();
+          });
+        });
+        ['sp-r1', 'sp-r2', 'sp-target', 'sw-topo', 'sw-vin', 'sw-vout', 'sw-iout',
+         'pcb-curr', 'pcb-dt', 'pcb-oz', 'adc-bits', 'adc-vref', 'adc-raw',
+         'adc-scale-min', 'adc-scale-max', 'chg-mah', 'chg-ma', 'chg-eff', 'lab-notes-input'].forEach((id) => {
+          const el = document.getElementById(id);
+          if (el) {
+            el.addEventListener('input', renderMoreSuite);
+            el.addEventListener('change', renderMoreSuite);
+          }
+        });
+        document.getElementById('lab-notes-copy-btn').addEventListener('click', () => {
+          copyToClipboard(document.getElementById('lab-notes-input').value, 'Notas copiadas al portapapeles');
+        });
+
         // Escuchar cambios manuales de hash en el navegador
         window.addEventListener('hashchange', () => {
           loadStateFromUrl();
@@ -3841,12 +4264,17 @@
           renderFrequency();
           renderNe555();
           renderTips();
+          renderMoreSuite();
         });
       }
 
       function init() {
         initTheme();
         loadStateFromUrl();
+        try {
+          const savedNotes = localStorage.getItem('electrobench_lab_notes');
+          if (savedNotes !== null) state.labNotes = savedNotes;
+        } catch (_) {}
 
         // Valores iniciales del banco de electrónica
         document.getElementById('ohm-solve-target').value = state.ohmTarget;
@@ -3883,6 +4311,27 @@
         document.getElementById('t555-rmono-k').value = String(state.t555RMonoK);
         document.getElementById('t555-c-val').value = String(state.t555CVal);
 
+        document.getElementById('eia96-code-input').value = state.eia96Code;
+        document.getElementById('sp-r1').value = String(state.spR1);
+        document.getElementById('sp-r2').value = String(state.spR2);
+        document.getElementById('sp-target').value = String(state.spTarget);
+        document.getElementById('sw-topo').value = state.swTopo;
+        document.getElementById('sw-vin').value = String(state.swVin);
+        document.getElementById('sw-vout').value = String(state.swVout);
+        document.getElementById('sw-iout').value = String(state.swIout);
+        document.getElementById('pcb-curr').value = String(state.pcbCurr);
+        document.getElementById('pcb-dt').value = String(state.pcbDt);
+        document.getElementById('pcb-oz').value = String(state.pcbOz);
+        document.getElementById('adc-bits').value = String(state.adcBits);
+        document.getElementById('adc-vref').value = String(state.adcVref);
+        document.getElementById('adc-raw').value = String(state.adcRaw);
+        document.getElementById('adc-scale-min').value = String(state.adcScaleMin);
+        document.getElementById('adc-scale-max').value = String(state.adcScaleMax);
+        document.getElementById('chg-mah').value = String(state.chgMah);
+        document.getElementById('chg-ma').value = String(state.chgMa);
+        document.getElementById('chg-eff').value = String(state.chgEff);
+        document.getElementById('lab-notes-input').value = state.labNotes;
+
         bindEvents();
         renderTabs();
         renderOhmInputs();
@@ -3898,6 +4347,7 @@
         renderFrequency();
         renderNe555();
         renderTips();
+        renderMoreSuite();
       }
 
       if (document.readyState === 'loading') {
